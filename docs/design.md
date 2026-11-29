@@ -32,6 +32,32 @@ Dark theme with a blue accent. Mobile-first: everything must work well on a phon
 - Several dropdowns can be open at once.
 - Categories with no sub-categories hide that section.
 
+## Questions and answers (the dropdown)
+
+Used on the category page, both for a category's own questions and for questions inside a sub-category.
+
+**Closed (default)**
+- Each question is a card: background #1a2438, 1px border #2a3957, rounded 16px (14px inside a sub-category).
+- The whole top row is one button, at least 64px tall (56px inside a sub-category), with the question text on the left and a down chevron on the right.
+- Question text: 17px, medium weight (500), white (16px inside a sub-category).
+- Chevron: light blue #8ab4f8, 20px.
+- The answer is NOT visible.
+
+**Open (after clicking the row)**
+- The chevron rotates 180° (points up).
+- The answer appears directly under the question, inside the same card.
+- A 1px line (#2a3957) separates the question and the answer.
+- Answer area: background #152036, padding 18px 20px, text 16px, line-height 1.6, color #d5dcea (15px inside a sub-category).
+- Clicking the row again closes it.
+
+**Behavior**
+- Each question opens and closes on its own. Several can be open at the same time.
+- Hover on the question row: background #22304a.
+- It must work with the keyboard and a screen reader: the row is a real button and it says whether it is expanded.
+
+**Data**
+- A question has `text` and `answer` (plain text for now).
+
 ## Add Question page: `/add`
 - Separate page (not a popup), single column, narrow (max 720px) and centered. Mobile-first.
 - Same header (logo only) and a "← All categories" link.

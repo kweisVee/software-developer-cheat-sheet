@@ -4,6 +4,7 @@ import { db } from "@/src/db";
 import { categories, questions } from "@/src/db/schema";
 import Link from "next/link";  
 import { ChevronLeft } from "lucide-react";
+import QuestionList from "@/app/components/QuestionList";
 
 export default async function CategoryPage({ params } : {params: Promise<{slug : string}>}) {
     const { slug } = await params;
@@ -17,6 +18,7 @@ export default async function CategoryPage({ params } : {params: Promise<{slug :
     
     const categoryId = categoryResult[0].id;
     const allQuestions = await db.select().from(questions).where(eq(questions.categoryId, categoryId));
+    const allCategories = await db.select().from(categories).where(eq(categories.parentId, categoryId));
     return (
         // <main className="max-w-2xl mx-auto px-4 py-8">
         <main className="min-h-screen px-4 md:px-20" style={{ backgroundColor: "#202124" }}>
@@ -26,23 +28,26 @@ export default async function CategoryPage({ params } : {params: Promise<{slug :
                 All Categories 
                 </div>
             </Link>
-            <div className="home-body border border-[#1e2a44] py-6 px-4 md:px-8 rounded-lg" style={{backgroundColor: "#0f172a"}}>
+            <div className="home-body border border-[#1e2a44] py-6 px-4 md:px-10 rounded-lg flex flex-col gap-9" style={{color: "#8ab4f8", backgroundColor: "#0f172a"}}>
                 <div className="categories-header flex justify-between">
-                <div className="categories-header">
-                    <h1 className="text-2xl md:text-3xl font-bold text-white">{categoryResult[0].name}</h1>
+                    <div className="ccategories-header flex flex-col gap-2">
+                        <h5 className="font-bold text-[13px]" style={{color: "#8ab4f8"}}>CATEGORY</h5>
+                        <h1 className="text-2xl md:text-3xl font-bold text-white">{categoryResult[0].name}</h1>
+                        <span className="text-sm" style={{color: "#a9b4c9"}}>{allQuestions.filter(q => q.categoryId === categoryId).length} questions{" · "}{allCategories.filter(c => c.parentId === categoryId).length} sub-categories</span>
+                    </div>
+                    <div className="categories-header-right self-center">
+                        <Link href={`/admin/questions`} 
+                        className="px-4 py-2 rounded-md text-white font-bold" 
+                        style={{ backgroundColor: "#4f7cff" }}> 
+                        + Add Question
+                        </Link>
+                    </div>
                 </div>
-                <div className="categories-header-right self-center">
-                    <Link href={`/admin/questions`} 
-                    className="px-4 py-2 rounded-md text-white font-bold" 
-                    style={{ backgroundColor: "#4f7cff" }}> 
-                    + Add Question
-                    </Link>
-                </div>
-                </div>
-                
-                <div className="category-question-main m-8">
+                <div className="category-question-main flex flex-col gap-2.5">
+                    <h4 className="font-semibold text-[13px]">QUESTIONS</h4>
                     <div>
-                        <ol className="my-2">
+                        <QuestionList questions={allQuestions} />
+                        {/* <ol className="my-2">
                             {allQuestions.map(question => (
                                 <li key={question.id}>
                                     <div>
@@ -53,7 +58,7 @@ export default async function CategoryPage({ params } : {params: Promise<{slug :
                                     </div>
                                 </li>
                             ))}
-                        </ol>
+                        </ol> */}
                     </div>
                 </div>
             </div>

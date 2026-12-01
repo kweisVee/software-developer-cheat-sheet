@@ -4,6 +4,7 @@ import { db } from "@/src/db";
 import { categories, questions } from "@/src/db/schema";
 import Link from "next/link";  
 import { ChevronLeft } from "lucide-react";
+import { sectionLabel } from "@/app/components/styles";
 import QuestionList from "@/app/components/QuestionList";
 
 export default async function CategoryPage({ params } : {params: Promise<{slug : string}>}) {
@@ -19,6 +20,7 @@ export default async function CategoryPage({ params } : {params: Promise<{slug :
     const categoryId = categoryResult[0].id;
     const allQuestions = await db.select().from(questions).where(eq(questions.categoryId, categoryId));
     const allCategories = await db.select().from(categories).where(eq(categories.parentId, categoryId));
+
     return (
         // <main className="max-w-2xl mx-auto px-4 py-8">
         <main className="min-h-screen px-4 md:px-20" style={{ backgroundColor: "#202124" }}>
@@ -43,23 +45,14 @@ export default async function CategoryPage({ params } : {params: Promise<{slug :
                         </Link>
                     </div>
                 </div>
-                <div className="category-question-main flex flex-col gap-2.5">
-                    <h4 className="font-semibold text-[13px]">QUESTIONS</h4>
+                <div className="questions-body flex flex-col gap-2.5">
+                    <h4 className={sectionLabel}>QUESTIONS</h4>
                     <div>
                         <QuestionList questions={allQuestions} />
-                        {/* <ol className="my-2">
-                            {allQuestions.map(question => (
-                                <li key={question.id}>
-                                    <div>
-                                        {question.question}
-                                    </div>
-                                    <div>
-                                        {question.answer}
-                                    </div>
-                                </li>
-                            ))}
-                        </ol> */}
                     </div>
+                </div>
+                <div className="subcategory-body">
+                    <h4 className={sectionLabel}>SUB-CATEGORIES</h4>
                 </div>
             </div>
         </main>

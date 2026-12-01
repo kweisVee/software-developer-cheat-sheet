@@ -1,0 +1,1 @@
+export const sectionLabel = "font-semibold text-[13px] tracking-[0.08em]";

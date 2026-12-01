@@ -32,6 +32,42 @@ Dark theme with a blue accent. Mobile-first: everything must work well on a phon
 - Several dropdowns can be open at once.
 - Categories with no sub-categories hide that section.
 
+## Sub-categories on the category page
+
+Sub-categories are the second section on a category page. The page order is: (1) the category's own questions, then (2) the sub-categories. A sub-category does NOT get its own page; it opens in place and the URL stays the same (for example `/frontend`).
+
+**Section**
+- A small label "Sub-categories": 13px, semibold, uppercase, letter-spacing 0.08em, color #8ab4f8.
+- Under it, one card per sub-category with 10px between cards.
+- If the category has no sub-categories, hide the whole section (label included).
+
+**Sub-category card, closed (default)**
+- Background #1a2438, 1px border #2a3957, rounded 20px.
+- The whole top row is one button, at least 68px tall, padding 16px 24px.
+- Left: the sub-category name (20px, semibold, white) with its question count next to it (14px, regular, #a9b4c9, for example "2 questions"). The count uses the singular for 1 ("1 question").
+- Right: a down chevron, light blue #8ab4f8, 22px.
+- The questions are NOT visible.
+
+**Sub-category card, open (after clicking the row)**
+- The chevron rotates 180°.
+- A 1px line (#2a3957) separates the row from the content, and the content area has background #152036 with 12px padding.
+- Inside are the sub-category's questions, stacked with 8px between them.
+- Each question is a smaller version of the question dropdown from "Questions and answers":
+  - a card with background #1a2438, 1px border #2a3957, rounded 14px
+  - row at least 56px tall, padding 12px 18px, question text 16px medium weight white, down chevron 18px
+  - when opened, the answer shows under the question with a 1px #2a3957 line, background #152036, padding 16px 18px, text 15px, line-height 1.6, color #d5dcea
+- So a sub-category is a dropdown that contains question dropdowns (two levels).
+
+**Behavior**
+- Every sub-category and every question opens and closes on its own. Opening one does not close the others.
+- Hover on any row: background #22304a.
+- Rows are real buttons that say whether they are expanded.
+- On phones the cards stay full width and stacked, and every tappable row is at least 44px tall.
+
+**Data**
+- Category: name, its own questions, sub-categories.
+- Sub-category: name and a list of questions. The count shown in its row is the length of that list.
+
 ## Questions and answers (the dropdown)
 
 Used on the category page, both for a category's own questions and for questions inside a sub-category.

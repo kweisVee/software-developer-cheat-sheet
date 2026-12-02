@@ -1,5 +1,5 @@
 
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { db } from "@/src/db";
 import { categories, questions } from "@/src/db/schema";
 import Link from "next/link";  
@@ -20,7 +20,9 @@ export default async function CategoryPage({ params } : {params: Promise<{slug :
     const categoryId = categoryResult[0].id;
     const allQuestions = await db.select().from(questions).where(eq(questions.categoryId, categoryId));
     const allCategories = await db.select().from(categories).where(eq(categories.parentId, categoryId));
-
+    const subcategoryIds = allCategories.map(c => c.id);
+    const subcategoryQuestions = subcategoryIds.length > 0
+      ? await db.select().from(questions).where(inArray(questions.categoryId, subcategoryIds)) : [];
     return (
         // <main className="max-w-2xl mx-auto px-4 py-8">
         <main className="min-h-screen px-4 md:px-20" style={{ backgroundColor: "#202124" }}>

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { sectionLabel } from "@/app/components/styles";
 import QuestionList from "@/app/components/QuestionList";
+import SubcategoryList from "@/app/components/SubcategoryList";
 
 export default async function CategoryPage({ params } : {params: Promise<{slug : string}>}) {
     const { slug } = await params;
@@ -53,9 +54,12 @@ export default async function CategoryPage({ params } : {params: Promise<{slug :
                         <QuestionList questions={allQuestions} />
                     </div>
                 </div>
-                <div className="subcategory-body">
-                    <h4 className={sectionLabel}>SUB-CATEGORIES</h4>
-                </div>
+                {allCategories.length > 0 && (
+                    <div className="subcategory-body">
+                        <h4 className={sectionLabel}>SUB-CATEGORIES</h4>
+                        <SubcategoryList subcategories={allCategories} questions={subcategoryQuestions} />
+                    </div>
+                )}
             </div>
         </main>
     )

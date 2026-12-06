@@ -4,7 +4,7 @@ import { db } from "@/src/db";
 import { categories, questions } from "@/src/db/schema";
 import Link from "next/link";  
 import { ChevronLeft } from "lucide-react";
-import { sectionLabel } from "@/app/components/styles";
+import { sectionLabel, sectionBody } from "@/app/components/styles";
 import QuestionList from "@/app/components/QuestionList";
 import SubcategoryList from "@/app/components/SubcategoryList";
 
@@ -41,21 +41,21 @@ export default async function CategoryPage({ params } : {params: Promise<{slug :
                         <span className="text-sm" style={{color: "#a9b4c9"}}>{allQuestions.filter(q => q.categoryId === categoryId).length} questions{" · "}{allCategories.filter(c => c.parentId === categoryId).length} sub-categories</span>
                     </div>
                     <div className="categories-header-right self-center">
-                        <Link href={`/admin/questions`} 
+                        <Link href={`/addQuestion`} 
                         className="px-4 py-2 rounded-md text-white font-bold" 
                         style={{ backgroundColor: "#4f7cff" }}> 
                         + Add Question
                         </Link>
                     </div>
                 </div>
-                <div className="questions-body flex flex-col gap-2.5">
+                <div className={`questions-body ${sectionBody}`}>
                     <h4 className={sectionLabel}>QUESTIONS</h4>
                     <div>
                         <QuestionList questions={allQuestions} />
                     </div>
                 </div>
                 {allCategories.length > 0 && (
-                    <div className="subcategory-body">
+                    <div className={`subcategory-body ${sectionBody}`}>
                         <h4 className={sectionLabel}>SUB-CATEGORIES</h4>
                         <SubcategoryList subcategories={allCategories} questions={subcategoryQuestions} />
                     </div>

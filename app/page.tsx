@@ -18,7 +18,7 @@ export default async function Home() {
               <h1 className="text-2xl md:text-3xl font-bold text-white">Categories</h1>
           </div>
           <div className="home-categories-header-right self-center">
-            <Link href={`/admin/questions`} 
+            <Link href={`/addQuestion`} 
             className="px-4 py-2 rounded-md text-white font-bold" 
             style={{ backgroundColor: "#4f7cff" }}> 
               + Add Question

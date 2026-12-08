@@ -108,6 +108,13 @@ Used on the category page, both for a category's own questions and for questions
 - After saving, show a "Question saved." message in a box with a light blue check icon.
 - White text on buttons uses #3b6af0 (not #4f7cff) so it is readable.
 
+**Creating a new category (on the Add Question page)**
+- Under the Category dropdown there is a text button "+ New category" (light blue #8ab4f8, 15px, semibold, at least 44px tall).
+- Clicking it replaces the dropdown with a text box labeled "New category" (placeholder "e.g. System Design") and a link "Choose an existing category instead" under it.
+- While a new category is being created, the Sub-category dropdown only offers "None" (a new category has no sub-categories yet).
+- On save, the new category is created, the question is saved inside it, and the confirmation says: Category "<name>" created. Question saved.
+- The new category then shows up in the Category dropdown and on the home page.
+
 ## Data shape
 - Category: name, its own questions, sub-categories.
 - Sub-category: name, its questions.

@@ -108,6 +108,13 @@ Used on the category page, both for a category's own questions and for questions
 - After saving, show a "Question saved." message in a box with a light blue check icon.
 - White text on buttons uses #3b6af0 (not #4f7cff) so it is readable.
 
+**After saving**
+- Show a short text message directly above the Save button (not at the top of the page, so it is visible on phones): a light blue check icon and "Question saved." (15px, color #e8eaed).
+- Clear the Question and Answer fields so another question can be added right away. Keep the selected Category and Sub-category.
+- The message disappears when the person starts typing again or changes a field.
+- If a new category was created: "Category "<name>" created. Question saved."
+- If the Question or Answer is empty when Save is pressed, do not save. Show an amber warning (icon + text, color #f6c177) in the same spot: "Please fill in the question and the answer." If a new category is being created without a name: "Please enter a name for the new category."
+
 **Creating a new category (on the Add Question page)**
 - Under the Category dropdown there is a text button "+ New category" (light blue #8ab4f8, 15px, semibold, at least 44px tall).
 - Clicking it replaces the dropdown with a text box labeled "New category" (placeholder "e.g. System Design") and a link "Choose an existing category instead" under it.
